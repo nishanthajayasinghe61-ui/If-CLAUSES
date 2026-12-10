@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>If Clauses - 100 MCQ Interactive Quiz</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans Sinhala -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans Sinhala', sans-serif;
+    }
+    .sinhala-text {
+      font-family: 'Noto Sans Sinhala', 'Inter', sans-serif;
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- Top Navigation & Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-4xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold text-lg shadow-sm">
+          IF
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-extrabold text-slate-900 leading-tight">
+            If Clauses Interactive Quiz
+          </h1>
+          <p class="text-xs text-slate-500 sinhala-text">
+            MCQ ප්‍රශ්න 100 • සිංහල පැහැදිලි කිරීම් සමඟ
+          </p>
+        </div>
+      </div>
+
+      <!-- Download HTML Code Button -->
+      <div class="flex items-center gap-2">
+        <button id="download-btn" type="button"
+          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/>
+          </svg>
+          <span>Download HTML Code</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast Notification Banner (No alert() used) -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg text-sm font-medium animate-fade-in">
+    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+    <span id="toast-msg">HTML Code downloaded successfully!</span>
+  </div>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-6">
+
+    <!-- Category Filter Tabs -->
+    <div class="mb-5">
+      <div class="flex items-center justify-between mb-2">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Select Category (කාණ්ඩය තෝරන්න)</span>
+        <span id="category-rule-badge" class="text-xs font-medium text-indigo-700 bg-indigo-50 border border-indigo-200 px-2.5 py-0.5 rounded-lg">
+          All 100 Questions
+        </span>
+      </div>
+      <div id="category-tabs" class="flex gap-2 overflow-x-auto pb-2">
+        <button data-cat="All" class="cat-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer bg-indigo-600 text-white shadow-sm">
+          All (100)
+        </button>
+        <button data-cat="Zero" class="cat-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer bg-white text-slate-600 border border-slate-200 hover:bg-slate-100">
+          Zero Conditional (20)
+        </button>
+        <button data-cat="First" class="cat-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer bg-white text-slate-600 border border-slate-200 hover:bg-slate-100">
+          First Conditional (25)
+        </button>
+        <button data-cat="Second" class="cat-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer bg-white text-slate-600 border border-slate-200 hover:bg-slate-100">
+          Second Conditional (25)
+        </button>
+        <button data-cat="Third" class="cat-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer bg-white text-slate-600 border border-slate-200 hover:bg-slate-100">
+          Third Conditional (20)
+        </button>
+        <button data-cat="Mixed" class="cat-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer bg-white text-slate-600 border border-slate-200 hover:bg-slate-100">
+          Mixed Conditionals (10)
+        </button>
+      </div>
+    </div>
+
+    <!-- Live Stats & Progress Bar Card -->
+    <div id="stats-bar" class="bg-white rounded-2xl border border-slate-200 p-4 mb-5 shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5 text-xs sm:text-sm">
+        <div class="flex items-center gap-2 font-semibold text-slate-700">
+          <span>Question:</span>
+          <span id="q-counter" class="px-2.5 py-0.5 rounded-lg bg-slate-100 text-slate-900 font-bold">1 / 100</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center gap-1.5 font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-lg">
+            <span>✓ Correct:</span>
+            <span id="score-correct" class="font-bold">0</span>
+          </span>
+          <span class="inline-flex items-center gap-1.5 font-semibold text-rose-700 bg-rose-50 border border-rose-200 px-2.5 py-0.5 rounded-lg">
+            <span>✕ Wrong:</span>
+            <span id="score-wrong" class="font-bold">0</span>
+          </span>
+        </div>
+      </div>
+      <!-- Progress Bar -->
+      <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+        <div id="progress-fill" class="bg-indigo-600 h-full rounded-full transition-all duration-300" style="width: 1%;"></div>
+      </div>
+    </div>
+
+    <!-- Active Question Card -->
+    <div id="quiz-card" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-sm animate-fade-in">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <span id="q-type-tag" class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">
+          Zero Conditional
+        </span>
+        <span id="q-number-tag" class="text-xs font-semibold text-slate-400">
+          Question #01
+        </span>
+      </div>
+
+      <!-- Question Prompt -->
+      <h2 id="question-text" class="text-lg sm:text-xl font-bold text-slate-900 mb-6 leading-relaxed">
+        Loading question...
+      </h2>
+
+      <!-- Options List -->
+      <div id="options-container" class="space-y-3">
+        <!-- Buttons injected via JS -->
+      </div>
+
+      <!-- Instant Feedback & Sinhala Explanation Box -->
+      <div id="feedback-box" class="hidden mt-6 p-4 rounded-xl border animate-fade-in">
+        <div class="flex items-start gap-3">
+          <div id="feedback-icon" class="w-7 h-7 rounded-full flex items-center justify-center font-bold text-sm shrink-0 mt-0.5">
+            ✓
+          </div>
+          <div class="flex-1">
+            <h3 id="feedback-title" class="font-bold text-sm sm:text-base mb-1">
+              නිවැරදියි! (Correct!)
+            </h3>
+            <p id="feedback-rule" class="text-xs font-mono font-semibold mb-1.5 opacity-90"></p>
+            <p id="feedback-explanation" class="text-sm sinhala-text leading-relaxed"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation Controls -->
+      <div class="mt-7 pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+        <button id="prev-btn" type="button"
+          class="px-4 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-40 disabled:pointer-events-none text-slate-700 text-sm font-semibold transition cursor-pointer">
+          ← Previous (පෙර)
+        </button>
+
+        <div class="flex items-center gap-2">
+          <button id="finish-early-btn" type="button"
+            class="px-4 py-2.5 rounded-xl border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-sm font-semibold transition cursor-pointer">
+            View Summary
+          </button>
+          <button id="next-btn" type="button"
+            class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm transition cursor-pointer">
+            Next (ඊළඟ) →
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Final Results Summary Screen (Hidden initially) -->
+    <div id="summary-card" class="hidden bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm animate-fade-in">
+      <div class="text-center max-w-lg mx-auto mb-8">
+        <div id="summary-badge" class="w-16 h-16 rounded-2xl bg-indigo-100 text-indigo-700 flex items-center justify-center text-2xl font-extrabold mx-auto mb-4">
+          🏆
+        </div>
+        <h2 class="text-2xl font-extrabold text-slate-900 mb-1">Quiz Summary (ප්‍රතිඵල සාරාංශය)</h2>
+        <p id="summary-subtitle" class="text-sm text-slate-500 sinhala-text">
+          ඔබ සම්පූර්ණ කළ ප්‍රශ්නාවලියේ ප්‍රතිඵල පහතින් දැක්වේ.
+        </p>
+      </div>
+
+      <!-- Score Metrics Grid -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-center">
+          <div class="text-xs font-semibold text-slate-500 uppercase">Total</div>
+          <div id="sum-total" class="text-2xl font-extrabold text-slate-900 mt-1">100</div>
+        </div>
+        <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4 text-center">
+          <div class="text-xs font-semibold text-emerald-700 uppercase">Correct (නිවැරදි)</div>
+          <div id="sum-correct" class="text-2xl font-extrabold text-emerald-700 mt-1">0</div>
+        </div>
+        <div class="bg-rose-50 border border-rose-200 rounded-xl p-4 text-center">
+          <div class="text-xs font-semibold text-rose-700 uppercase">Wrong (වැරදි)</div>
+          <div id="sum-wrong" class="text-2xl font-extrabold text-rose-700 mt-1">0</div>
+        </div>
+        <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-4 text-center">
+          <div class="text-xs font-semibold text-indigo-700 uppercase">Score %</div>
+          <div id="sum-percent" class="text-2xl font-extrabold text-indigo-700 mt-1">0%</div>
+        </div>
+      </div>
+
+      <!-- Performance Message -->
+      <div id="sum-feedback-banner" class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-center text-sm sinhala-text text-slate-700 mb-6">
+        ඉතා හොඳ උත්සාහයක්! වැරදුණු ප්‍රශ්න නැවත පරීක්ෂා කර ව්‍යාකරණ නීති තවදුරටත් තහවුරු කරගන්න.
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex flex-wrap items-center justify-center gap-3 mb-8">
+        <button id="restart-btn" type="button"
+          class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm transition cursor-pointer">
+          ↻ Restart Quiz (නැවත ආරම්භ කරන්න)
+        </button>
+        <button id="review-btn" type="button"
+          class="px-5 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-sm font-semibold transition cursor-pointer">
+          Review Answers (පිළිතුරු පරීක්ෂා කරන්න)
+        </button>
+      </div>
+
+      <!-- Detailed Review List -->
+      <div id="review-list" class="hidden border-t border-slate-200 pt-6 space-y-3">
+        <h3 class="font-bold text-base text-slate-900 mb-3">Detailed Answer Review:</h3>
+        <div id="review-items-container" class="space-y-3"></div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 bg-white py-4 px-4 text-center text-xs text-slate-500">
+    If Clauses 100 MCQ Interactive Grammar Practice • Zero, First, Second, Third &amp; Mixed Conditionals
+  </footer>
+
+  <script>
+    // Complete 100-Question Dataset covering all 5 Conditional Categories with Sinhala Explanations
+    const allQuestions = [
+      // ================= 1. ZERO CONDITIONAL (01 - 20) =================
+      { id: 1, cat: "Zero", q: "If you heat ice, it _____.", options: ["melted", "melts", "will melt", "would melt"], ans: 1, rule: "If + Present Simple, Present Simple", exp: "සාමාන්‍ය විද්‍යාත්මක සත්‍යයක් (Zero Conditional) නිසා කොටස් දෙකම Present Simple විය යුතුය. 'it' ඒකවචන නිසා 'melts' නිවැරදිය." },
+      { id: 2, cat: "Zero", q: "If it rains, the grass _____ wet.", options: ["gets", "got", "will get", "would get"], ans: 0, rule: "If + Present Simple, Present Simple", exp: "වැස්ස විට තණකොළ තෙමීම සාමාන්‍ය සත්‍යයකි. 'the grass' ඒකවචන නිසා 'gets' යෙදේ." },
+      { id: 3, cat: "Zero", q: "If you mix red and blue, you _____ purple.", options: ["got", "would get", "get", "will get"], ans: 2, rule: "If + Present Simple, Present Simple", exp: "රතු සහ නිල් මිශ්‍ර කළ විට දම් පාට ලැබීම ස්ථිර සත්‍යයකි. 'you' සමඟ 'get' යෙදේ." },
+      { id: 4, cat: "Zero", q: "If water _____ 100 degrees Celsius, it boils.", options: ["reached", "reach", "reaches", "will reach"], ans: 2, rule: "If + Present Simple, Present Simple", exp: "ජලය සෙල්සියස් අංශක 100ට රත් වූ විට නැටීම විද්‍යාත්මක නීතියකි. 'water' ඒකවචන නිසා 'reaches' නිවැරදිය." },
+      { id: 5, cat: "Zero", q: "If you _____ plants, they die.", options: ["don't water", "didn't water", "won't water", "wouldn't water"], ans: 0, rule: "If + Present Simple (Negative), Present Simple", exp: "පැළවලට වතුර නොදැමුවහොත් ඒවා මිය යාම සාමාන්‍ය සත්‍යයකි. Present Simple නැත යන අර්ථය සඳහා 'don't water' යෙදේ." },
+      { id: 6, cat: "Zero", q: "If people eat too much, they _____ fat.", options: ["got", "gets", "get", "would get"], ans: 2, rule: "If + Present Simple, Present Simple", exp: "මිනිසුන් ඕනෑවට වඩා ආහාර ගත් විට මහත් වීම සාමාන්‍ය සත්‍යයකි. 'they' බහුවචන නිසා 'get' යෙදේ." },
+      { id: 7, cat: "Zero", q: "If you _____ fire, you get burned.", options: ["touched", "touch", "will touch", "had touched"], ans: 1, rule: "If + Present Simple, Present Simple", exp: "ගින්දර ඇල්ලුවොත් පිළිස්සීම ස්ථිර සත්‍යයකි. 'you' සමඟ Present Simple 'touch' යෙදේ." },
+      { id: 8, cat: "Zero", q: "If babies _____ hungry, they cry.", options: ["are", "were", "will be", "had been"], ans: 0, rule: "If + Present Simple, Present Simple", exp: "ළදරුවන්ට බඩගිනි වූ විට ඇඬීම සාමාන්‍ය ස්වභාවයකි. 'babies' බහුවචන නිසා 'are' නිවැරදිය." },
+      { id: 9, cat: "Zero", q: "If the sun _____, it gets dark.", options: ["set", "will set", "sets", "would set"], ans: 2, rule: "If + Present Simple, Present Simple", exp: "හිරු බැස ගිය විට අඳුරු වීම ස්වභාවික සත්‍යයකි. 'the sun' ඒකවචන නිසා 'sets' යෙදේ." },
+      { id: 10, cat: "Zero", q: "If you freeze water, it _____ into ice.", options: ["turned", "turns", "turn", "would turn"], ans: 1, rule: "If + Present Simple, Present Simple", exp: "ජලය ශීත කළ විට අයිස් බවට පත්වීම විද්‍යාත්මක සත්‍යයකි. 'it' සමඟ 'turns' යෙදේ." },
+      { id: 11, cat: "Zero", q: "If snakes _____ scared, they bite.", options: ["are", "is", "were", "will be"], ans: 0, rule: "If + Present Simple, Present Simple", exp: "සර්පයන් බිය වූ විට දෂ්ට කිරීම සාමාන්‍ය සත්‍යයකි. 'snakes' බහුවචන නිසා 'are' නිවැරදිය." },
+      { id: 12, cat: "Zero", q: "If you _____ a glass, it breaks.", options: ["dropped", "will drop", "drop", "had dropped"], ans: 2, rule: "If + Present Simple, Present Simple", exp: "වීදුරුවක් බිම දැමූ විට බිඳී යාම සාමාන්‍ය සත්‍යයකි. 'you' සමඟ 'drop' යෙදේ." },
+      { id: 13, cat: "Zero", q: "If I drink coffee at night, I _____ sleep.", options: ["couldn't", "can't", "wouldn't", "hadn't"], ans: 1, rule: "If + Present Simple, Present Simple", exp: "පුද්ගලයෙකුගේ සාමාන්‍ය පුරුද්දක් හෝ ස්වභාවයක් ගැන කියන විට Zero Conditional යෙදේ. වර්තමාන කාලය නිසා 'can't' නිවැරදිය." },
+      { id: 14, cat: "Zero", q: "If you press this button, the machine _____.", options: ["start", "started", "starts", "would start"], ans: 2, rule: "If + Present Simple, Present Simple", exp: "යන්ත්‍රයක ක්‍රියාකාරිත්වය ගැන කියන සාමාන්‍ය නීතියකි. 'the machine' ඒකවචන නිසා 'starts' යෙදේ." },
+      { id: 15, cat: "Zero", q: "If metal _____ hot, it expands.", options: ["gets", "get", "got", "will get"], ans: 0, rule: "If + Present Simple, Present Simple", exp: "ලෝහ රත් වූ විට ප්‍රසාරණය වීම විද්‍යාත්මක සත්‍යයකි. 'metal' ඒකවචන නිසා 'gets' නිවැරදිය." },
+      { id: 16, cat: "Zero", q: "If you exercise regularly, you _____ healthy.", options: ["stayed", "stays", "stay", "would stay"], ans: 2, rule: "If + Present Simple, Present Simple", exp: "නිතිපතා ව්‍යායාම කිරීමෙන් නිරෝගීව සිටීම සාමාන්‍ය සත්‍යයකි. 'you' සමඟ 'stay' යෙදේ." },
+      { id: 17, cat: "Zero", q: "If the wind _____ hard, trees sway.", options: ["blow", "blew", "blows", "will blow"], ans: 2, rule: "If + Present Simple, Present Simple", exp: "තදින් සුළං හමන විට ගස් පැද්දීම ස්වභාවික සත්‍යයකි. 'the wind' ඒකවචන නිසා 'blows' යෙදේ." },
+      { id: 18, cat: "Zero", q: "If you divide ten by two, you _____ five.", options: ["got", "gets", "will get", "get"], ans: 3, rule: "If + Present Simple, Present Simple", exp: "ගණිතමය සත්‍යයන් සඳහා Zero Conditional භාවිතා වේ. 'you' සමඟ 'get' නිවැරදිය." },
+      { id: 19, cat: "Zero", q: "If a dog _____ a stranger, it barks.", options: ["sees", "see", "saw", "will see"], ans: 0, rule: "If + Present Simple, Present Simple", exp: "බල්ලෙක් ආගන්තුකයෙක් දුටු විට බිරීම සාමාන්‍ය ස්වභාවයකි. 'a dog' ඒකවචන නිසා 'sees' යෙදේ." },
+      { id: 20, cat: "Zero", q: "If you _____ your teeth, you get cavities.", options: ["didn't brush", "don't brush", "won't brush", "hadn't brushed"], ans: 1, rule: "If + Present Simple (Negative), Present Simple", exp: "දත් නොමැදීමෙන් දත් දිරා යාම සාමාන්‍ය සත්‍යයකි. 'you' සමඟ Present Simple නැත යන අර්ථයට 'don't brush' යෙදේ." },
+
+      // ================= 2. FIRST CONDITIONAL (21 - 45) =================
+      { id: 21, cat: "First", q: "If it _____ tomorrow, I will stay at home.", options: ["rained", "rains", "will rain", "rain"], ans: 1, rule: "If + Present Simple, will + Base Verb", exp: "අනාගතයේ සිදුවිය හැකි සැබෑ දෙයක් (First Conditional) නිසා If කොටස Present Simple ('rains') විය යුතුය. If සමඟ 'will' නොයෙදේ." },
+      { id: 22, cat: "First", q: "If you study hard, you _____ the exam.", options: ["pass", "passed", "will pass", "would pass"], ans: 2, rule: "If + Present Simple, will + Base Verb", exp: "If කොටස Present Simple ('study') බැවින්, ප්‍රතිඵල කොටස 'will + Base Verb' ('will pass') විය යුතුය." },
+      { id: 23, cat: "First", q: "If she _____ me, I will answer.", options: ["calls", "called", "will call", "call"], ans: 0, rule: "If + Present Simple, will + Base Verb", exp: "ප්‍රතිඵල කොටසේ 'will answer' ඇති බැවින් මෙය First Conditional වේ. 'she' ඒකවචන නිසා 'calls' නිවැරදිය." },
+      { id: 24, cat: "First", q: "If we leave now, we _____ the bus.", options: ["catch", "caught", "would catch", "will catch"], ans: 3, rule: "If + Present Simple, will + Base Verb", exp: "අපි දැන් පිටත් වුණොත් බස් රථය අල්ලා ගැනීමට හැකි වනු ඇත. First Conditional නිසා 'will catch' යෙදේ." },
+      { id: 25, cat: "First", q: "If you _____ hurry, you will miss the train.", options: ["don't", "didn't", "won't", "wouldn't"], ans: 0, rule: "If + Present Simple (Negative), will + Base Verb", exp: "First Conditional වලදී If කොටස Present Simple වේ. 'you' සමඟ නැත යන අර්ථයට 'don't' යෙදේ." },
+      { id: 26, cat: "First", q: "If I _____ your keys, I will let you know.", options: ["found", "find", "will find", "had found"], ans: 1, rule: "If + Present Simple, will + Base Verb", exp: "ඔබේ යතුරු හමු වුවහොත් දන්වන්නම් යන්න අනාගතයේ සිදුවිය හැකි දෙයකි. 'I' සමඟ Present Simple 'find' යෙදේ." },
+      { id: 27, cat: "First", q: "If he works hard, he _____ a promotion.", options: ["gets", "got", "will get", "would get"], ans: 2, rule: "If + Present Simple, will + Base Verb", exp: "ඔහු මහන්සි වී වැඩ කළහොත් උසස්වීමක් ලැබෙනු ඇත. ප්‍රතිඵල කොටසට 'will get' යෙදේ." },
+      { id: 28, cat: "First", q: "If they _____ us, we will go to the party.", options: ["invite", "invited", "will invite", "invites"], ans: 0, rule: "If + Present Simple, will + Base Verb", exp: "'they' බහුවචන නාමපදය සමඟ Present Simple ක්‍රියාපදයේ මූලික ස්වරූපය ('invite') යෙදේ." },
+      { id: 29, cat: "First", q: "If you eat all that cake, you _____ sick.", options: ["feel", "felt", "would feel", "will feel"], ans: 3, rule: "If + Present Simple, will + Base Verb", exp: "ඒ කේක් සියල්ල කෑවොත් ඔබට අසනීප වනු ඇත. First Conditional ප්‍රතිඵලය සඳහා 'will feel' නිවැරදිය." },
+      { id: 30, cat: "First", q: "If I _____ enough money, I will buy a new phone.", options: ["had", "have", "will have", "has"], ans: 1, rule: "If + Present Simple, will + Base Verb", exp: "මට ප්‍රමාණවත් මුදල් තිබුණොත් අලුත් දුරකථනයක් මිලදී ගන්නවා. 'I' සමඟ Present Simple 'have' යෙදේ." },
+      { id: 31, cat: "First", q: "If the weather _____ nice, we will have a picnic.", options: ["was", "were", "is", "will be"], ans: 2, rule: "If + Present Simple, will + Base Verb", exp: "'the weather' ඒකවචන නාමපදය සමඟ Present Simple ලෙස 'is' යෙදේ." },
+      { id: 32, cat: "First", q: "If you help me, I _____ this faster.", options: ["finish", "will finish", "finished", "would finish"], ans: 1, rule: "If + Present Simple, will + Base Verb", exp: "ඔබ මට උදව් කළහොත් මම මෙය ඉක්මනින් අවසන් කරන්නම්. ප්‍රතිඵල කොටසට 'will finish' යෙදේ." },
+      { id: 33, cat: "First", q: "If she _____ apologize, I won't forgive her.", options: ["doesn't", "didn't", "don't", "won't"], ans: 0, rule: "If + Present Simple (Negative), will + Base Verb", exp: "'she' ඒකවචන සර්වනාමය සමඟ Present Simple නැත යන අර්ථයට 'doesn't' යෙදේ." },
+      { id: 34, cat: "First", q: "If you practice English daily, you _____ fluently.", options: ["spoke", "would speak", "will speak", "speaks"], ans: 2, rule: "If + Present Simple, will + Base Verb", exp: "දිනපතා පුහුණු වුවහොත් චතුර ලෙස කතා කිරීමට හැකි වනු ඇත. 'will speak' නිවැරදිය." },
+      { id: 35, cat: "First", q: "If the shop _____ open, I will buy some bread.", options: ["is", "was", "were", "will be"], ans: 0, rule: "If + Present Simple, will + Base Verb", exp: "'the shop' ඒකවචන නිසා Present Simple ලෙස 'is' යෙදේ." },
+      { id: 36, cat: "First", q: "If he arrives late, the boss _____ angry.", options: ["is", "was", "would be", "will be"], ans: 3, rule: "If + Present Simple, will + Base Verb", exp: "ඔහු ප්‍රමාද වී පැමිණියහොත් ප්‍රධානියා කෝප වනු ඇත. ප්‍රතිඵල කොටසට 'will be' යෙදේ." },
+      { id: 37, cat: "First", q: "If you _____ anyone, I will never trust you again.", options: ["told", "tell", "will tell", "tells"], ans: 1, rule: "If + Present Simple, will + Base Verb", exp: "'you' සමඟ Present Simple ක්‍රියාපදය ලෙස 'tell' නිවැරදිය." },
+      { id: 38, cat: "First", q: "If we save money now, we _____ travel next year.", options: ["can", "could", "would", "had"], ans: 0, rule: "If + Present Simple, can/will + Base Verb", exp: "First Conditional වලදී හැකියාව (ability/possibility) පෙන්වීමට 'will' වෙනුවට 'can' භාවිතා කළ හැක." },
+      { id: 39, cat: "First", q: "If the team _____ well, they will win the match.", options: ["play", "played", "plays", "will play"], ans: 2, rule: "If + Present Simple, will + Base Verb", exp: "'the team' ඒකවචන සමූහ නාමයක් ලෙස ගෙන Present Simple 'plays' යෙදේ." },
+      { id: 40, cat: "First", q: "If you look closely, you _____ the difference.", options: ["see", "saw", "would see", "will see"], ans: 3, rule: "If + Present Simple, will + Base Verb", exp: "ඔබ හොඳින් බැලුවොත් වෙනස පෙනෙනු ඇත. ප්‍රතිඵල කොටසට 'will see' නිවැරදිය." },
+      { id: 41, cat: "First", q: "If I _____ Nimal, I will give him your message.", options: ["saw", "see", "will see", "had seen"], ans: 1, rule: "If + Present Simple, will + Base Verb", exp: "මම නිමල්ව දැක්කොත් පණිවිඩය දෙන්නම්. 'I' සමඟ Present Simple 'see' යෙදේ." },
+      { id: 42, cat: "First", q: "If you don't wear a jacket, you _____ a cold.", options: ["catch", "caught", "will catch", "would catch"], ans: 2, rule: "If + Present Simple, will + Base Verb", exp: "ජැකට් එකක් නොඇන්දොත් සෙම්ප්‍රතිශ්‍යාව සෑදෙනු ඇත. ප්‍රතිඵල කොටසට 'will catch' යෙදේ." },
+      { id: 43, cat: "First", q: "If the price _____, more people will buy it.", options: ["drops", "drop", "dropped", "will drop"], ans: 0, rule: "If + Present Simple, will + Base Verb", exp: "'the price' ඒකවචන නිසා Present Simple 'drops' නිවැරදිය." },
+      { id: 44, cat: "First", q: "If you ask politely, she _____ help you.", options: ["might", "would", "had", "was"], ans: 0, rule: "If + Present Simple, might/may/will + Base Verb", exp: "First Conditional වලදී සම්භාවිතාවක් (සමහරවිට) පෙන්වීමට 'will' වෙනුවට 'might' යෙදිය හැක." },
+      { id: 45, cat: "First", q: "If everything _____ well, we will launch the project.", options: ["go", "went", "goes", "will go"], ans: 2, rule: "If + Present Simple, will + Base Verb", exp: "'everything' සෑම විටම ඒකවචන ලෙස සැලකෙන බැවින් 'goes' නිවැරදිය." },
+
+      // ================= 3. SECOND CONDITIONAL (46 - 70) =================
+      { id: 46, cat: "Second", q: "If I _____ the lottery, I would buy a big house.", options: ["win", "won", "will win", "had won"], ans: 1, rule: "If + Past Simple, would + Base Verb", exp: "වර්තමානයේ සිදුවීමට ඉඩ අඩු මනඃකල්පිත දෙයක් (Second Conditional) නිසා If කොටස Past Simple ('won') විය යුතුය." },
+      { id: 47, cat: "Second", q: "If I _____ you, I would accept that job offer.", options: ["am", "was", "were", "had been"], ans: 2, rule: "If + I/he/she/it + were, would + Base Verb", exp: "Second Conditional වල උපකල්පන (Hypothetical) සඳහා 'I' සමඟ ව්‍යාකරණානුකූලව 'were' භාවිතා වේ." },
+      { id: 48, cat: "Second", q: "If she had more time, she _____ French.", options: ["learns", "will learn", "learned", "would learn"], ans: 3, rule: "If + Past Simple, would + Base Verb", exp: "If කොටස Past Simple ('had') නිසා ප්‍රතිඵල කොටස 'would + Base Verb' ('would learn') විය යුතුය." },
+      { id: 49, cat: "Second", q: "If I _____ his number, I would call him.", options: ["know", "knew", "known", "will know"], ans: 1, rule: "If + Past Simple, would + Base Verb", exp: "දැන් මම ඔහුගේ අංකය දන්නේ නැත, නමුත් දැන සිටියා නම් කතා කරනවා. 'know' හි Past Simple 'knew' යෙදේ." },
+      { id: 50, cat: "Second", q: "If we lived in London, we _____ English daily.", options: ["speak", "will speak", "would speak", "spoke"], ans: 2, rule: "If + Past Simple, would + Base Verb", exp: "අපි ලන්ඩනයේ ජීවත් වුණා නම් හැමදාම ඉංග්‍රීසි කතා කරාවි. ප්‍රතිඵල කොටසට 'would speak' යෙදේ." },
+      { id: 51, cat: "Second", q: "If he _____ taller, he could be a basketball player.", options: ["is", "were", "will be", "had been"], ans: 1, rule: "If + Past Simple (were), could + Base Verb", exp: "වර්තමාන තත්ත්වයට වෙනස් උපකල්පනයක් නිසා 'he' සමඟ 'were' නිවැරදිය." },
+      { id: 52, cat: "Second", q: "If I had wings, I _____ around the world.", options: ["fly", "flew", "will fly", "would fly"], ans: 3, rule: "If + Past Simple, would + Base Verb", exp: "පියාපත් තිබීම මනඃකල්පිත දෙයකි. ප්‍රතිඵල කොටස සඳහා 'would fly' යෙදේ." },
+      { id: 53, cat: "Second", q: "If they _____ me the job, I would take it immediately.", options: ["offer", "offered", "will offer", "offers"], ans: 1, rule: "If + Past Simple, would + Base Verb", exp: "ප්‍රතිඵල කොටසේ 'would take' ඇති නිසා If කොටස Past Simple ('offered') විය යුතුය." },
+      { id: 54, cat: "Second", q: "If it stopped raining, we _____ for a walk.", options: ["go", "went", "would go", "will go"], ans: 2, rule: "If + Past Simple, would + Base Verb", exp: "වැස්ස නැවතුණොත් අපි ඇවිදින්න යනවා. Second Conditional ප්‍රතිඵලයට 'would go' යෙදේ." },
+      { id: 55, cat: "Second", q: "If I _____ to work today, I would go to the beach.", options: ["don't have", "didn't have", "won't have", "hadn't"], ans: 1, rule: "If + Past Simple (Negative), would + Base Verb", exp: "මට අද වැඩ කරන්න තිබුණේ නැත්නම් වෙරළට යනවා. Past Simple නැත යන අර්ථයට 'didn't have' යෙදේ." },
+      { id: 56, cat: "Second", q: "If she _____ clearly, everyone would understand her.", options: ["speaks", "spoke", "spoken", "will speak"], ans: 1, rule: "If + Past Simple, would + Base Verb", exp: "'speak' ක්‍රියාපදයේ Past Simple ස්වරූපය 'spoke' වේ." },
+      { id: 57, cat: "Second", q: "If I were rich, I _____ poor people.", options: ["help", "helped", "will help", "would help"], ans: 3, rule: "If + Past Simple, would + Base Verb", exp: "මම පොහොසත් වුණා නම් දුප්පත් අයට උදව් කරනවා. ප්‍රතිඵල කොටසට 'would help' නිවැරදිය." },
+      { id: 58, cat: "Second", q: "If you _____ harder, you would get better grades.", options: ["study", "studied", "will study", "studies"], ans: 1, rule: "If + Past Simple, would + Base Verb", exp: "ප්‍රතිඵල කොටසේ 'would get' ඇති බැවින් If කොටස Past Simple ('studied') විය යුතුය." },
+      { id: 59, cat: "Second", q: "If I saw a ghost, I _____ scream.", options: ["will", "would", "can", "shall"], ans: 1, rule: "If + Past Simple, would + Base Verb", exp: "If කොටස Past Simple ('saw') බැවින් ප්‍රතිඵල කොටසට 'would' යෙදේ." },
+      { id: 60, cat: "Second", q: "If he _____ smoke, he would be much healthier.", options: ["doesn't", "didn't", "won't", "hadn't"], ans: 1, rule: "If + Past Simple (Negative), would + Base Verb", exp: "ඔහු දුම්පානය නොකළා නම් වඩා නිරෝගී වේවි. Past Simple නැත යන අර්ථයට 'didn't' යෙදේ." },
+      { id: 61, cat: "Second", q: "If we _____ a car, we wouldn't take the bus.", options: ["have", "had", "has", "will have"], ans: 1, rule: "If + Past Simple, would + Base Verb", exp: "අපට කාර් එකක් තිබුණා නම් බස් එකේ යන්නේ නැහැ. 'have' හි Past Simple 'had' නිවැරදිය." },
+      { id: 62, cat: "Second", q: "If I were the president, I _____ the system.", options: ["change", "changed", "would change", "will change"], ans: 2, rule: "If + Past Simple, would + Base Verb", exp: "මම ජනාධිපති වුණා නම් ක්‍රමය වෙනස් කරනවා. ප්‍රතිඵල කොටසට 'would change' යෙදේ." },
+      { id: 63, cat: "Second", q: "If she _____ the truth, she would be heartbroken.", options: ["knows", "knew", "know", "will know"], ans: 1, rule: "If + Past Simple, would + Base Verb", exp: "ඇය සත්‍යය දැන සිටියා නම් දුක් වේවි. 'know' හි Past Simple 'knew' යෙදේ." },
+      { id: 64, cat: "Second", q: "If you asked him, he _____ probably say yes.", options: ["will", "would", "can", "had"], ans: 1, rule: "If + Past Simple, would + Base Verb", exp: "If කොටස Past Simple ('asked') නිසා ප්‍රතිඵල කොටසට 'would' යෙදේ." },
+      { id: 65, cat: "Second", q: "If I _____ turn back time, I would fix my mistakes.", options: ["can", "could", "will", "may"], ans: 1, rule: "If + could + Base Verb, would + Base Verb", exp: "කාලය ආපස්සට හැරවීම මනඃකල්පිත දෙයකි. 'can' හි Past ස්වරූපය වන 'could' යෙදේ." },
+      { id: 66, cat: "Second", q: "If they had a bigger garden, they _____ a dog.", options: ["get", "got", "will get", "would get"], ans: 3, rule: "If + Past Simple, would + Base Verb", exp: "ඔවුන්ට ලොකු වත්තක් තිබුණා නම් බල්ලෙක් ඇති කරාවි. 'would get' නිවැරදිය." },
+      { id: 67, cat: "Second", q: "If I _____ so busy, I would come with you.", options: ["am not", "wasn't", "weren't", "won't be"], ans: 2, rule: "If + I + weren't, would + Base Verb", exp: "Second Conditional වලදී 'I' සමඟ 'weren't' භාවිතා කිරීම වඩාත් නිවැරදි ව්‍යාකරණ රීතියයි." },
+      { id: 68, cat: "Second", q: "If animals _____ talk, what would they say?", options: ["can", "could", "will", "may"], ans: 1, rule: "If + could + Base Verb, would + Base Verb", exp: "සතුන්ට කතා කිරීමට හැකි වීම මනඃකල්පිත උපකල්පනයක් බැවින් 'could' යෙදේ." },
+      { id: 69, cat: "Second", q: "If you _____ to bed earlier, you wouldn't feel tired.", options: ["go", "went", "gone", "will go"], ans: 1, rule: "If + Past Simple, would + Base Verb", exp: "'go' ක්‍රියාපදයේ Past Simple ස්වරූපය 'went' වේ." },
+      { id: 70, cat: "Second", q: "If I found a wallet, I _____ it to the police.", options: ["take", "took", "will take", "would take"], ans: 3, rule: "If + Past Simple, would + Base Verb", exp: "පසුම්බියක් හමු වුණොත් පොලිසියට භාර දෙනවා. ප්‍රතිඵල කොටසට 'would take' නිවැරදිය." },
+
+      // ================= 4. THIRD CONDITIONAL (71 - 90) =================
+      { id: 71, cat: "Third", q: "If I _____ harder, I would have passed the exam.", options: ["studied", "had studied", "study", "have studied"], ans: 1, rule: "If + Past Perfect (had + V3), would have + V3", exp: "අතීතයේ සිදු නොවූ දෙයක් (Third Conditional) නිසා If කොටස Past Perfect ('had studied') විය යුතුය." },
+      { id: 72, cat: "Third", q: "If you had told me earlier, I _____ you.", options: ["would help", "helped", "would have helped", "will help"], ans: 2, rule: "If + Past Perfect, would have + V3", exp: "If කොටස Past Perfect ('had told') නිසා ප්‍රතිඵල කොටස 'would have + V3' ('would have helped') විය යුතුය." },
+      { id: 73, cat: "Third", q: "If she _____ up early, she wouldn't have missed it.", options: ["woke", "had woken", "wakes", "has woken"], ans: 1, rule: "If + Past Perfect (had + V3), would have + V3", exp: "'wake' හි Past Participle (V3) 'woken' වේ. Past Perfect සඳහා 'had woken' නිවැරදිය." },
+      { id: 74, cat: "Third", q: "If we had taken a taxi, we _____ on time.", options: ["arrived", "would arrive", "would have arrived", "arrive"], ans: 2, rule: "If + Past Perfect, would have + V3", exp: "අපි ටැක්සියක් ගත්තා නම් වෙලාවට එන්න තිබුණා. ප්‍රතිඵල කොටසට 'would have arrived' යෙදේ." },
+      { id: 75, cat: "Third", q: "If I _____ so much, I wouldn't have felt sick.", options: ["didn't eat", "hadn't eaten", "don't eat", "haven't eaten"], ans: 1, rule: "If + Past Perfect (Negative), would have + V3", exp: "අතීතයේ නොකළ දෙයක් ගැන කියන විට Past Perfect නැත යන අර්ථයට 'hadn't eaten' යෙදේ." },
+      { id: 76, cat: "Third", q: "If he had driven carefully, the accident _____.", options: ["wouldn't happen", "didn't happen", "wouldn't have happened", "won't happen"], ans: 2, rule: "If + Past Perfect, would not have + V3", exp: "ඔහු පරිස්සමින් රිය පැදවූවා නම් අනතුර සිදු වන්නේ නැහැ. 'wouldn't have happened' නිවැරදිය." },
+      { id: 77, cat: "Third", q: "If they _____ me, I would have gone to the wedding.", options: ["invited", "had invited", "invite", "have invited"], ans: 1, rule: "If + Past Perfect (had + V3), would have + V3", exp: "ප්‍රතිඵල කොටසේ 'would have gone' ඇති නිසා If කොටස Past Perfect ('had invited') විය යුතුය." },
+      { id: 78, cat: "Third", q: "If I had known you were ill, I _____ you.", options: ["would visit", "visited", "would have visited", "will visit"], ans: 2, rule: "If + Past Perfect, would have + V3", exp: "ඔබ අසනීපයෙන් බව දැන සිටියා නම් මම ඔබව බලන්න එන්න තිබුණා. 'would have visited' යෙදේ." },
+      { id: 79, cat: "Third", q: "If it _____ yesterday, we would have played cricket.", options: ["didn't rain", "hadn't rained", "doesn't rain", "hasn't rained"], ans: 1, rule: "If + Past Perfect (Negative), would have + V3", exp: "ඊයේ වැස්සේ නැත්නම් අපි ක්‍රිකට් ගහන්න තිබුණා. Past Perfect සඳහා 'hadn't rained' නිවැරදිය." },
+      { id: 80, cat: "Third", q: "If she had saved money, she _____ that car.", options: ["could buy", "bought", "could have bought", "will buy"], ans: 2, rule: "If + Past Perfect, could have + V3", exp: "Third Conditional වලදී අතීත හැකියාවක් පෙන්වීමට 'would have' වෙනුවට 'could have + V3' ('could have bought') යෙදේ." },
+      { id: 81, cat: "Third", q: "If you _____ to my advice, you wouldn't have failed.", options: ["listened", "had listened", "listen", "have listened"], ans: 1, rule: "If + Past Perfect, would have + V3", exp: "ඔබ මගේ උපදෙස් ඇසුවා නම් අසමත් වන්නේ නැහැ. Past Perfect සඳහා 'had listened' යෙදේ." },
+      { id: 82, cat: "Third", q: "If I had seen you at the mall, I _____ hello.", options: ["would say", "said", "would have said", "will say"], ans: 2, rule: "If + Past Perfect, would have + V3", exp: "මම ඔබව දැක්කා නම් කතා කරන්න තිබුණා. 'say' හි V3 'said' බැවින් 'would have said' නිවැරදිය." },
+      { id: 83, cat: "Third", q: "If he _____ his passport, he would have traveled.", options: ["didn't forget", "hadn't forgotten", "doesn't forget", "hasn't forgotten"], ans: 1, rule: "If + Past Perfect (Negative), would have + V3", exp: "'forget' හි V3 'forgotten' වේ. Past Perfect නැත යන අර්ථයට 'hadn't forgotten' යෙදේ." },
+      { id: 84, cat: "Third", q: "If we had left earlier, we _____ the train.", options: ["would catch", "caught", "would have caught", "will catch"], ans: 2, rule: "If + Past Perfect, would have + V3", exp: "'catch' හි V3 'caught' වේ. Third Conditional ප්‍රතිඵලය සඳහා 'would have caught' යෙදේ." },
+      { id: 85, cat: "Third", q: "If the team _____ more, they might have won.", options: ["practiced", "had practiced", "practices", "has practiced"], ans: 1, rule: "If + Past Perfect, might have + V3", exp: "කණ්ඩායම තව පුහුණු වුණා නම් දිනන්න තිබුණා. Past Perfect සඳහා 'had practiced' නිවැරදිය." },
+      { id: 86, cat: "Third", q: "If I had brought my umbrella, I _____ wet.", options: ["wouldn't get", "didn't get", "wouldn't have gotten", "won't get"], ans: 2, rule: "If + Past Perfect, would not have + V3", exp: "මම කුඩය ගෙනාවා නම් තෙමෙන්නේ නැහැ. 'wouldn't have gotten' නිවැරදිය." },
+      { id: 87, cat: "Third", q: "If she _____ harder, she wouldn't have lost her job.", options: ["worked", "had worked", "works", "has worked"], ans: 1, rule: "If + Past Perfect, would have + V3", exp: "ඇය තව මහන්සි වී වැඩ කළා නම් රැකියාව අහිමි වන්නේ නැහැ. 'had worked' යෙදේ." },
+      { id: 88, cat: "Third", q: "If you had locked the door, the thief _____.", options: ["wouldn't enter", "didn't enter", "wouldn't have entered", "won't enter"], ans: 2, rule: "If + Past Perfect, would not have + V3", exp: "ඔබ දොර අගුළු දැම්මා නම් හොරා ඇතුළු වන්නේ නැහැ. 'wouldn't have entered' නිවැරදිය." },
+      { id: 89, cat: "Third", q: "If I _____ medicine, I would have become a doctor.", options: ["studied", "had studied", "study", "have studied"], ans: 1, rule: "If + Past Perfect, would have + V3", exp: "මම වෛද්‍ය විද්‍යාව හැදෑරුවා නම් වෛද්‍යවරයෙක් වෙන්න තිබුණා. 'had studied' යෙදේ." },
+      { id: 90, cat: "Third", q: "If they had booked early, they _____ cheaper seats.", options: ["would get", "got", "would have gotten", "will get"], ans: 2, rule: "If + Past Perfect, would have + V3", exp: "ඔවුන් කලින් ටිකට් වෙන් කළා නම් අඩු මිලට ආසන ලබා ගන්න තිබුණා. 'would have gotten' නිවැරදිය." },
+
+      // ================= 5. MIXED CONDITIONALS (91 - 100) =================
+      { id: 91, cat: "Mixed", q: "If I had taken that job, I _____ rich now.", options: ["would have been", "would be", "will be", "am"], ans: 1, rule: "Mixed: If + Past Perfect (Past), would + V1 (Present)", exp: "අතීතයේ සිදු වූ දෙයක ('had taken') ප්‍රතිඵලය වර්තමානයට ('now') බලපාන බැවින් ප්‍රතිඵල කොටස 'would + Base Verb' ('would be') වේ." },
+      { id: 92, cat: "Mixed", q: "If she _____ English at school, she would speak it well today.", options: ["studied", "had studied", "studies", "has studied"], ans: 1, rule: "Mixed: If + Past Perfect (Past), would + V1 (Present)", exp: "පාසල් කාලයේ (අතීතයේ) ඉංග්‍රීසි ඉගෙන ගත්තා නම් අද (වර්තමානයේ) හොඳින් කතා කරාවි. අතීත කොටස Past Perfect ('had studied') විය යුතුය." },
+      { id: 93, cat: "Mixed", q: "If we hadn't missed the flight, we _____ in Paris right now.", options: ["would have been", "will be", "would be", "were"], ans: 2, rule: "Mixed: If + Past Perfect (Past), would + V1 (Present)", exp: "අතීතයේ ගුවන් යානය මග නොහැරුණා නම් මේ වෙලාවේ ('right now') පැරිසියේ ඉන්නවා. වර්තමාන ප්‍රතිඵලයට 'would be' යෙදේ." },
+      { id: 94, cat: "Mixed", q: "If he _____ all his money, he could buy a house now.", options: ["didn't spend", "hadn't spent", "doesn't spend", "hasn't spent"], ans: 1, rule: "Mixed: If + Past Perfect (Past), could + V1 (Present)", exp: "අතීතයේ මුදල් වියදම් නොකළා නම් දැන් ('now') ගෙයක් ගන්න පුළුවන්. අතීත කොටසට 'hadn't spent' නිවැරදිය." },
+      { id: 95, cat: "Mixed", q: "If you had eaten breakfast, you _____ hungry now.", options: ["wouldn't have been", "wouldn't be", "won't be", "aren't"], ans: 1, rule: "Mixed: If + Past Perfect (Past), wouldn't + V1 (Present)", exp: "උදේ ආහාරය ගත්තා නම් දැන් ('now') බඩගිනි වෙන්නේ නැහැ. වර්තමාන ප්‍රතිඵලය සඳහා 'wouldn't be' යෙදේ." },
+      { id: 96, cat: "Mixed", q: "If I _____ smarter, I would have answered that correctly.", options: ["am", "were", "will be", "have been"], ans: 1, rule: "Mixed: If + Past Simple (General/Present), would have + V3 (Past)", exp: "වර්තමානයේත් පවතින සාමාන්‍ය තත්ත්වයක් ('were smarter') අතීත සිදුවීමකට ('would have answered') බලපෑ ආකාරය දක්වයි." },
+      { id: 97, cat: "Mixed", q: "If she weren't afraid of flying, she _____ with us yesterday.", options: ["would travel", "traveled", "would have traveled", "will travel"], ans: 2, rule: "Mixed: If + Past Simple (General/Present), would have + V3 (Past)", exp: "ඇය සාමාන්‍යයෙන් ගුවන් ගමන්වලට බය නොවුණා නම් ඊයේ ('yesterday') අප සමඟ යන්න තිබුණා. අතීත ප්‍රතිඵලයට 'would have traveled' යෙදේ." },
+      { id: 98, cat: "Mixed", q: "If I had gone to bed early last night, I _____ sleepy now.", options: ["wouldn't have been", "wouldn't be", "won't be", "wasn't"], ans: 1, rule: "Mixed: If + Past Perfect (Past), wouldn't + V1 (Present)", exp: "ඊයේ රෑ ('last night') කලින් නිදාගත්තා නම් දැන් ('now') නිදිමත වෙන්නේ නැහැ. 'wouldn't be' නිවැරදිය." },
+      { id: 99, cat: "Mixed", q: "If he _____ how to swim, he would have jumped into the pool.", options: ["knows", "knew", "know", "will know"], ans: 1, rule: "Mixed: If + Past Simple (General/Present), would have + V3 (Past)", exp: "ඔහුට පිහිනන්න හැකියාව තිබුණා නම් (සාමාන්‍ය තත්ත්වය) අතීතයේදී තටාකයට පනින්න තිබුණා. Past Simple 'knew' නිවැරදිය." },
+      { id: 100, cat: "Mixed", q: "If they hadn't moved away, we _____ still be neighbors.", options: ["would have", "will", "would", "can"], ans: 2, rule: "Mixed: If + Past Perfect (Past), would + V1 (Present)", exp: "ඔවුන් අතීතයේ වෙනත් තැනකට පදිංචියට නොගියා නම් අපි තවමත් ('still') අසල්වැසියන්. වර්තමාන ප්‍රතිඵලයට 'would' යෙදේ." }
+    ];
+
+    // Category rule descriptions
+    const categoryRules = {
+      "All": "All 100 Questions (Zero, First, Second, Third & Mixed)",
+      "Zero": "If + Present Simple, Present Simple",
+      "First": "If + Present Simple, will + Base Verb",
+      "Second": "If + Past Simple, would + Base Verb",
+      "Third": "If + Past Perfect, would have + V3",
+      "Mixed": "Past ↔ Present Mixed Time Clauses"
+    };
+
+    // Application State
+    let currentCategory = "All";
+    let filteredQuestions = [...allQuestions];
+    let currentIndex = 0;
+    // Store user answers keyed by question id: { [id]: selectedOptionIndex }
+    const userAnswers = {};
+
+    // DOM Elements
+    const categoryTabs = document.getElementById("category-tabs");
+    const categoryRuleBadge = document.getElementById("category-rule-badge");
+    const qCounter = document.getElementById("q-counter");
+    const scoreCorrectEl = document.getElementById("score-correct");
+    const scoreWrongEl = document.getElementById("score-wrong");
+    const progressFill = document.getElementById("progress-fill");
+    const quizCard = document.getElementById("quiz-card");
+    const summaryCard = document.getElementById("summary-card");
+    const qTypeTag = document.getElementById("q-type-tag");
+    const qNumberTag = document.getElementById("q-number-tag");
+    const questionText = document.getElementById("question-text");
+    const optionsContainer = document.getElementById("options-container");
+    const feedbackBox = document.getElementById("feedback-box");
+    const feedbackIcon = document.getElementById("feedback-icon");
+    const feedbackTitle = document.getElementById("feedback-title");
+    const feedbackRule = document.getElementById("feedback-rule");
+    const feedbackExplanation = document.getElementById("feedback-explanation");
+    const prevBtn = document.getElementById("prev-btn");
+    const nextBtn = document.getElementById("next-btn");
+    const finishEarlyBtn = document.getElementById("finish-early-btn");
+    const downloadBtn = document.getElementById("download-btn");
+    const toast = document.getElementById("toast");
+    const toastMsg = document.getElementById("toast-msg");
+
+    // Helper: Show Toast Notification
+    let toastTimer = null;
+    function showToast(message) {
+      toastMsg.textContent = message;
+      toast.classList.remove("hidden");
+      toast.classList.add("flex");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add("hidden");
+        toast.classList.remove("flex");
+      }, 3200);
+    }
+
+    // Calculate Scores for current filtered set
+    function calculateScores() {
+      let correct = 0;
+      let wrong = 0;
+      filteredQuestions.forEach(item => {
+        if (userAnswers[item.id] !== undefined) {
+          if (userAnswers[item.id] === item.ans) {
+            correct++;
+          } else {
+            wrong++;
+          }
+        }
+      });
+      return { correct, wrong, answered: correct + wrong };
+    }
+
+    // Update Top Stats & Progress Bar
+    function updateStats() {
+      const { correct, wrong } = calculateScores();
+      const total = filteredQuestions.length;
+      qCounter.textContent = `${currentIndex + 1} / ${total}`;
+      scoreCorrectEl.textContent = correct;
+      scoreWrongEl.textContent = wrong;
+      const pct = Math.round(((currentIndex + 1) / total) * 100);
+      progressFill.style.width = `${pct}%`;
+    }
+
+    // Render Current Question
+    function renderQuestion() {
+      quizCard.classList.remove("hidden");
+      summaryCard.classList.add("hidden");
+
+      const item = filteredQuestions[currentIndex];
+      const userChoice = userAnswers[item.id];
+      const isAnswered = userChoice !== undefined;
+
+      // Update tags
+      const catLabel = item.cat === "Mixed" ? "Mixed Conditional" : `${item.cat} Conditional`;
+      qTypeTag.textContent = catLabel;
+      qNumberTag.textContent = `Question #${String(item.id).padStart(2, "0")}`;
+      questionText.textContent = `${item.id}. ${item.q}`;
+
+      // Render Options
+      optionsContainer.innerHTML = "";
+      const letters = ["A", "B", "C", "D"];
+
+      item.options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "w-full text-left p-3.5 sm:p-4 rounded-xl border-2 transition flex items-center justify-between gap-3 cursor-pointer font-medium text-sm sm:text-base ";
+
+        if (!isAnswered) {
+          btn.className += "border-slate-200 bg-white hover:border-indigo-400 hover:bg-indigo-50/40 text-slate-800";
+        } else {
+          btn.disabled = true;
+          btn.classList.remove("cursor-pointer");
+          btn.classList.add("cursor-default");
+
+          if (idx === item.ans) {
+            btn.className += "border-emerald-500 bg-emerald-50 text-emerald-950 font-semibold";
+          } else if (idx === userChoice && userChoice !== item.ans) {
+            btn.className += "border-rose-500 bg-rose-50 text-rose-950";
+          } else {
+            btn.className += "border-slate-200 bg-slate-50 text-slate-400 opacity-75";
+          }
+        }
+
+        const leftSpan = document.createElement("span");
+        leftSpan.className = "flex items-center gap-3";
+
+        const badge = document.createElement("span");
+        badge.className = "w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 ";
+        if (!isAnswered) {
+          badge.className += "bg-slate-100 text-slate-700";
+        } else if (idx === item.ans) {
+          badge.className += "bg-emerald-600 text-white";
+        } else if (idx === userChoice) {
+          badge.className += "bg-rose-600 text-white";
+        } else {
+          badge.className += "bg-slate-200 text-slate-500";
+        }
+        badge.textContent = letters[idx];
+
+        const textSpan = document.createElement("span");
+        textSpan.textContent = optText;
+
+        leftSpan.appendChild(badge);
+        leftSpan.appendChild(textSpan);
+        btn.appendChild(leftSpan);
+
+        // Status icon on right when answered
+        if (isAnswered) {
+          const statusIcon = document.createElement("span");
+          statusIcon.className = "font-bold text-sm shrink-0";
+          if (idx === item.ans) {
+            statusIcon.textContent = "✓ Correct";
+            statusIcon.className += " text-emerald-700";
+          } else if (idx === userChoice) {
+            statusIcon.textContent = "✕ Your Choice";
+            statusIcon.className += " text-rose-700";
+          }
+          btn.appendChild(statusIcon);
+        }
+
+        btn.addEventListener("click", () => handleSelectOption(idx));
+        optionsContainer.appendChild(btn);
+      });
+
+      // Render Feedback Box if answered
+      if (isAnswered) {
+        const isCorrect = userChoice === item.ans;
+        feedbackBox.classList.remove("hidden", "bg-emerald-50", "border-emerald-200", "text-emerald-900", "bg-rose-50", "border-rose-200", "text-rose-900");
+
+        if (isCorrect) {
+          feedbackBox.classList.add("bg-emerald-50", "border-emerald-200", "text-emerald-900");
+          feedbackIcon.className = "w-7 h-7 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold text-sm shrink-0 mt-0.5";
+          feedbackIcon.textContent = "✓";
+          feedbackTitle.textContent = "නිවැරදියි! (Correct Answer)";
+        } else {
+          feedbackBox.classList.add("bg-rose-50", "border-rose-200", "text-rose-900");
+          feedbackIcon.className = "w-7 h-7 rounded-full bg-rose-600 text-white flex items-center justify-center font-bold text-sm shrink-0 mt-0.5";
+          feedbackIcon.textContent = "✕";
+          feedbackTitle.textContent = `වැරදියි! නිවැරදි පිළිතුර: ${letters[item.ans]}) ${item.options[item.ans]}`;
+        }
+
+        feedbackRule.textContent = `Rule: ${item.rule}`;
+        feedbackExplanation.textContent = item.exp;
+      } else {
+        feedbackBox.classList.add("hidden");
+      }
+
+      // Navigation button states
+      prevBtn.disabled = currentIndex === 0;
+      if (currentIndex === filteredQuestions.length - 1) {
+        nextBtn.textContent = "Finish & View Results 🏆";
+      } else {
+        nextBtn.textContent = "Next (ඊළඟ) →";
+      }
+
+      updateStats();
+    }
+
+    // Handle Option Selection
+    function handleSelectOption(optionIdx) {
+      const item = filteredQuestions[currentIndex];
+      if (userAnswers[item.id] !== undefined) return;
+      userAnswers[item.id] = optionIdx;
+      renderQuestion();
+    }
+
+    // Show Summary Screen
+    function showSummary() {
+      quizCard.classList.add("hidden");
+      summaryCard.classList.remove("hidden");
+
+      const { correct, wrong, answered } = calculateScores();
+      const total = filteredQuestions.length;
+      const percent = total > 0 ? Math.round((correct / total) * 100) : 0;
+
+      document.getElementById("sum-total").textContent = total;
+      document.getElementById("sum-correct").textContent = correct;
+      document.getElementById("sum-wrong").textContent = wrong;
+      document.getElementById("sum-percent").textContent = `${percent}%`;
+
+      const banner = document.getElementById("sum-feedback-banner");
+      const badge = document.getElementById("summary-badge");
+
+      if (percent >= 80) {
+        badge.textContent = "🏆";
+        banner.textContent = `විශිෂ්ටයි! ඔබ ප්‍රශ්න ${total} න් ${correct} කට (${percent}%) නිවැරදිව පිළිතුරු දී ඇත. If Clauses පිළිබඳ ඔබේ දැනුම ඉතා ඉහළයි!`;
+      } else if (percent >= 50) {
+        badge.textContent = "👏";
+        banner.textContent = `හොඳ උත්සාහයක්! ඔබ ප්‍රශ්න ${total} න් ${correct} කට (${percent}%) නිවැරදිව පිළිතුරු දී ඇත. පහත Review Answers මගින් වැරදුණු ප්‍රශ්න නැවත පරීක්ෂා කරන්න.`;
+      } else {
+        badge.textContent = "📚";
+        banner.textContent = `ඔබ දැනට ප්‍රශ්න ${answered}/${total} කට පිළිතුරු දී නිවැරදි පිළිතුරු ${correct} ක් ලබාගෙන ඇත. සිංහල පැහැදිලි කිරීම් කියවා නැවත උත්සාහ කරන්න!`;
+      }
+
+      // Build Review List
+      const reviewContainer = document.getElementById("review-items-container");
+      reviewContainer.innerHTML = "";
+      const letters = ["A", "B", "C", "D"];
+
+      filteredQuestions.forEach((item) => {
+        const uChoice = userAnswers[item.id];
+        const isCorrect = uChoice === item.ans;
+        const isSkipped = uChoice === undefined;
+
+        const row = document.createElement("div");
+        row.className = "p-4 rounded-xl border " + (isSkipped ? "bg-slate-50 border-slate-200" : isCorrect ? "bg-emerald-50/50 border-emerald-200" : "bg-rose-50/50 border-rose-200");
+
+        const userAnsText = isSkipped
+          ? "Not Answered (පිළිතුරු දී නැත)"
+          : `${letters[uChoice]}) ${item.options[uChoice]}`;
+        const correctAnsText = `${letters[item.ans]}) ${item.options[item.ans]}`;
+
+        row.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+            <span class="text-xs font-bold uppercase text-indigo-700">${item.cat} Conditional • #${item.id}</span>
+            <span class="text-xs font-bold px-2 py-0.5 rounded ${isSkipped ? "bg-slate-200 text-slate-700" : isCorrect ? "bg-emerald-100 text-emerald-800" : "bg-rose-100 text-rose-800"}">
+              ${isSkipped ? "Skipped" : isCorrect ? "✓ Correct" : "✕ Incorrect"}
+            </span>
+          </div>
+          <p class="font-semibold text-sm text-slate-900 mb-1.5">${item.id}. ${item.q}</p>
+          <div class="text-xs space-y-1 mb-2">
+            <p class="${isCorrect ? "text-emerald-700 font-semibold" : "text-rose-700"}">Your Answer: ${userAnsText}</p>
+            ${!isCorrect ? `<p class="text-emerald-700 font-semibold">Correct Answer: ${correctAnsText}</p>` : ""}
+          </div>
+          <p class="text-xs sinhala-text text-slate-600 bg-white/80 p-2.5 rounded-lg border border-slate-200/70">${item.exp}</p>
+        `;
+        reviewContainer.appendChild(row);
+      });
+    }
+
+    // Category Switching
+    categoryTabs.addEventListener("click", (e) => {
+      const btn = e.target.closest(".cat-btn");
+      if (!btn) return;
+
+      const selectedCat = btn.dataset.cat;
+      if (selectedCat === currentCategory) return;
+
+      currentCategory = selectedCat;
+      currentIndex = 0;
+
+      // Update Tab Active Styles
+      document.querySelectorAll(".cat-btn").forEach(b => {
+        b.className = "cat-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer bg-white text-slate-600 border border-slate-200 hover:bg-slate-100";
+      });
+      btn.className = "cat-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer bg-indigo-600 text-white shadow-sm";
+
+      categoryRuleBadge.textContent = categoryRules[currentCategory];
+
+      if (currentCategory === "All") {
+        filteredQuestions = [...allQuestions];
+      } else {
+        filteredQuestions = allQuestions.filter(q => q.cat === currentCategory);
+      }
+
+      document.getElementById("review-list").classList.add("hidden");
+      renderQuestion();
+    });
+
+    // Previous & Next Navigation
+    prevBtn.addEventListener("click", () => {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      }
+    });
+
+    nextBtn.addEventListener("click", () => {
+      if (currentIndex < filteredQuestions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        showSummary();
+      }
+    });
+
+    finishEarlyBtn.addEventListener("click", showSummary);
+
+    // Restart Quiz
+    document.getElementById("restart-btn").addEventListener("click", () => {
+      filteredQuestions.forEach(q => {
+        delete userAnswers[q.id];
+      });
+      currentIndex = 0;
+      document.getElementById("review-list").classList.add("hidden");
+      renderQuestion();
+      showToast("Quiz restarted! (ප්‍රශ්නාවලිය නැවත ආරම්භ කරන ලදී)");
+    });
+
+    // Toggle Detailed Review List
+    document.getElementById("review-btn").addEventListener("click", () => {
+      const reviewList = document.getElementById("review-list");
+      reviewList.classList.toggle("hidden");
+      if (!reviewList.classList.contains("hidden")) {
+        reviewList.scrollIntoView({ behavior: "smooth" });
+      }
+    });
+
+    // Download Standalone HTML File directly from the app
+    downloadBtn.addEventListener("click", () => {
+      try {
+        const fullHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+        const blob = new Blob([fullHtml], { type: "text/html;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "If_Clauses_100_MCQ_Interactive_Quiz.html";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast("HTML File downloaded! (if_clauses_interactive_quiz.html)");
+      } catch (err) {
+        showToast("Download failed. Please try again.");
+      }
+    });
+
+    // Initialize Quiz on Load
+    renderQuestion();
+  </script>
+</body>
+</html>
